@@ -1,0 +1,72 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# --- Virtual environment ---
+.venv/
+venv/
+env/
+
+# --- Environment secrets ---
+.env
+.env.*
+*.env
+
+# --- Model weights (large binaries) ---
+models/
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.gguf
+
+# --- Generated media / pipeline artifacts ---
+data/input/*
+data/frames/*
+data/audio/*
+data/masks/*
+data/output/*
+!data/input/.gitkeep
+!data/frames/.gitkeep
+!data/audio/.gitkeep
+!data/masks/.gitkeep
+!data/output/.gitkeep
+
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.webm
+*.wav
+*.mp3
+*.aac
+*.flac
+*.m4a
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.tiff
+*.gif
+
+# --- Test / tooling caches ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- OS junk ---
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# --- IDE ---
+.idea/
+.vscode/
