@@ -5,18 +5,20 @@ __pycache__/
 build/
 dist/
 .eggs/
-
-# --- Virtual environment ---
 .venv/
 venv/
 env/
 
-# --- Environment secrets ---
+# --- Environment files and secrets ---
 .env
 .env.*
 *.env
+*.pem
+*.key
+*.pfx
+credentials.json
 
-# --- Model weights (large binaries) ---
+# --- Model weights and downloaded models ---
 models/
 *.onnx
 *.pt
@@ -25,8 +27,12 @@ models/
 *.safetensors
 *.bin
 *.gguf
+# rembg downloads model weights to ~/.rembg (outside the repo), but
+# exclude it here in case a copy is ever placed inside the project.
+.rembg/
 
 # --- Generated media / pipeline artifacts ---
+# Per-video processing dirs (frames, masks, overlays, manifests).
 data/input/*
 data/frames/*
 data/audio/*
@@ -38,6 +44,7 @@ data/output/*
 !data/masks/.gitkeep
 !data/output/.gitkeep
 
+# Generated media by extension, anywhere in the repo.
 *.mp4
 *.avi
 *.mkv
@@ -54,6 +61,16 @@ data/output/*
 *.bmp
 *.tiff
 *.gif
+*.jsonl
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+*.bak
+*.swp
+tmp/
+temp/
+.cache/
 
 # --- Test / tooling caches ---
 .pytest_cache/
@@ -61,12 +78,17 @@ data/output/*
 .ruff_cache/
 .coverage
 htmlcov/
+.coverage.*
+coverage.xml
 
-# --- OS junk ---
+# --- Operating-system junk ---
 Thumbs.db
 .DS_Store
 desktop.ini
+$RECYCLE.BIN/
 
-# --- IDE ---
+# --- IDE / editor ---
 .idea/
 .vscode/
+*.sublime-project
+*.sublime-workspace
